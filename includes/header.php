@@ -3,8 +3,28 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-require_once __DIR__ . '/auth.php';
-require_login();
+// Multi-path resolution for auth.php to prevent missing include errors
+if (file_exists(__DIR__ . '/auth.php')) {
+    require_once __DIR__ . '/auth.php';
+} elseif (file_exists(__DIR__ . '/../auth.php')) {
+    require_once __DIR__ . '/../auth.php';
+} elseif (file_exists(__DIR__ . '/includes/auth.php')) {
+    require_once __DIR__ . '/includes/auth.php';
+} else {
+    require_once __DIR__ . '/auth.php'; // Fallback to original declaration
+}
+
+// Safely invoke require_login()
+if (function_exists('require_login')) {
+    require_login();
+}
+
+// Fallback sanitize helper if not defined in auth.php
+if (!function_exists('sanitize')) {
+    function sanitize($data) {
+        return htmlspecialchars((string)$data, ENT_QUOTES, 'UTF-8');
+    }
+}
 
 // Default fallback page title if not set on individual page
 $page_title = $page_title ?? 'Courier Management System';

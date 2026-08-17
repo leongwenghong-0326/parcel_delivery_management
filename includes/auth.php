@@ -17,6 +17,15 @@ if (!function_exists('check_auth')) {
 }
 
 /**
+ * Alias for check_auth() to support require_login() calls across your templates
+ */
+if (!function_exists('require_login')) {
+    function require_login() {
+        check_auth();
+    }
+}
+
+/**
  * Require User Authorization / Role Protection
  */
 if (!function_exists('require_role')) {
@@ -30,5 +39,14 @@ if (!function_exists('require_role')) {
             http_response_code(403);
             die("Access Denied: You do not have permission to view this resource.");
         }
+    }
+}
+
+/**
+ * Sanitizes output strings to prevent XSS attacks
+ */
+if (!function_exists('sanitize')) {
+    function sanitize($data) {
+        return htmlspecialchars((string)($data ?? ''), ENT_QUOTES, 'UTF-8');
     }
 }
