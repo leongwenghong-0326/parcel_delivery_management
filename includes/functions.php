@@ -13,9 +13,9 @@ if (!function_exists('get_db_connection')) {
 
         if ($db === null) {
             $host     = 'localhost';
-            $dbname   = 'synergy1_leongwenghong_delivery';
-            $username = 'synergy1_shaoxi';
-            $password = ''; // Your MySQL Password
+            $dbname   = 'parcel_db';
+            $username = 'root';
+            $password = 'Hong2007'; // Your MySQL Password
 
             try {
                 $db = new PDO("mysql:host={$host};dbname={$dbname};charset=utf8mb4", $username, $password);

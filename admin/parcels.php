@@ -9,10 +9,9 @@ if (function_exists('require_role')) {
 if (function_exists('get_db_connection')) {
     $db = get_db_connection();
 } else {
-    $db = new PDO("mysql:host=localhost;dbname=synergy1_leongwenghong_delivery;charset=utf8mb4", "synergy1_shaoxi", "", [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]);
+    $db = new PDO("mysql:host=localhost;dbname=parcel_db;charset=utf8mb4", "root", "Hong2007");
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 }
 
 $ors_api_key = 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE3YWQxMDdlOTA1YjQwM2JiYjAzNmJjZjg0MTQ5NWNhIiwiaCI6Im11cm11cjY0In0=';

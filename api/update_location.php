@@ -14,10 +14,8 @@ if (!$rider_id || !$latitude || !$longitude) {
 }
 
 try {
-    $db = new PDO("mysql:host=localhost;dbname=synergy1_leongwenghong_delivery;charset=utf8mb4", "synergy1_shaoxi", "", [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]);
+    $db = new PDO("mysql:host=localhost;dbname=parcel_db;charset=utf8mb4", "root", "");
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
     // 1. Record new GPS ping
     $stmt = $db->prepare("

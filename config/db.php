@@ -1,8 +1,8 @@
 <?php
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'synergy1_leongwenghong_delivery');
-define('DB_USER', 'synergy1_shaoxi');
-define('DB_PASS', '');
+define('DB_NAME', 'parcel_db');
+define('DB_USER', 'root');
+define('DB_PASS', 'Hong2007');
 
 function get_db_connection() {
     static $pdo = null;

@@ -27,7 +27,7 @@ foreach ($possible_db_paths as $path) {
 
 if (!$db) {
     try {
-        $db = new PDO("mysql:host=localhost;dbname=synergy1_leongwenghong_delivery;charset=utf8mb4", "synergy1_shaoxi", "", [
+        $db = new PDO("mysql:host=localhost;dbname=parcel_db;charset=utf8mb4", "root", "Hong2007", [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         ]);
