@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             // 2. Create Rider Record
             $rider_stmt = $db->prepare("
                 INSERT INTO riders (id, user_id, phone, vehicle_number, is_online, created_at) 
-                VALUES (UUID(), :user_id, :phone, :vehicle, 1, NOW())
+                VALUES (UUID(), :user_id, :phone, :vehicle, 0, NOW())
             ");
             $rider_stmt->execute([
                 ':user_id' => $new_user_id,
@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             log_audit_action($db, $current_admin_id, 'CREATE_RIDER', "Created rider '{$name}' ({$vehicle_number})");
 
             $db->commit();
-            $message = "Rider '{$name}' successfully created and marked as Online!";
+            $message = "Rider '{$name}' successfully created and marked as Offline.";
         } catch (Exception $e) {
             $db->rollBack();
             $error = "Failed to create rider: " . $e->getMessage();
