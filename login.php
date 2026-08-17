@@ -190,6 +190,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .btn-submit:hover {
             background-color: #0369a1;
         }
+
+        .demo-accounts {
+            margin-top: 20px;
+            padding: 14px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .demo-accounts strong {
+            color: #0f172a;
+        }
     </style>
 </head>
 <body>
@@ -242,6 +257,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <i class="fa-solid fa-right-to-bracket"></i> Log In
             </button>
         </form>
+
+        <div class="demo-accounts">
+            <strong>Demo Accounts</strong><br>
+            Admin: admin@courier.com / admin123<br>
+            Rider: john@gmail.com / john123
+        </div>
     </div>
 
 </body>
