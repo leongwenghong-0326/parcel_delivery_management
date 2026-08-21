@@ -8,33 +8,13 @@ header('Content-Type: application/json; charset=utf-8');
 error_reporting(0);
 ini_set('display_errors', 0);
 
-$possible_db_paths = [
-    __DIR__ . '/../includes/db.php',
-    __DIR__ . '/includes/db.php',
-    $_SERVER['DOCUMENT_ROOT'] . '/includes/db.php'
-];
+require_once __DIR__ . '/../includes/db.php';
 
-$db = null;
-foreach ($possible_db_paths as $path) {
-    if (file_exists($path)) {
-        require_once $path;
-        if (function_exists('get_db_connection')) {
-            $db = get_db_connection();
-            break;
-        }
-    }
-}
-
-if (!$db) {
-    try {
-        $db = new PDO("mysql:host=localhost;dbname=parcel_db;charset=utf8mb4", "root", "Hong2007", [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-        ]);
-    } catch (Exception $e) {
-        echo json_encode(['status' => 'error', 'message' => 'DB Connection Error']);
-        exit;
-    }
+try {
+    $db = get_db_connection();
+} catch (Exception $e) {
+    echo json_encode(['status' => 'error', 'message' => 'DB Connection Error']);
+    exit;
 }
 
 /**

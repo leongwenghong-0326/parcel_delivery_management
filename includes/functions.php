@@ -5,30 +5,15 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 /**
- * Get Database Connection (PDO Singleton)
+ * Load database config (local secrets live only in config/db.php)
  */
-if (!function_exists('get_db_connection')) {
-    function get_db_connection() {
-        static $db = null;
-
-        if ($db === null) {
-            $host     = 'localhost';
-            $dbname   = 'parcel_db';
-            $username = 'root';
-            $password = 'Hong2007'; // Your MySQL Password
-
-            try {
-                $db = new PDO("mysql:host={$host};dbname={$dbname};charset=utf8mb4", $username, $password);
-                $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-                $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-            } catch (PDOException $e) {
-                die("Database Connection Failed: " . $e->getMessage());
-            }
-        }
-
-        return $db;
-    }
+$db_config = __DIR__ . '/../config/db.php';
+if (!file_exists($db_config)) {
+    die(
+        'Missing config/db.php. Copy config/db.example.php to config/db.php and set your database credentials.'
+    );
 }
+require_once $db_config;
 
 /**
  * Generate UUID v4 String (CHAR 36)

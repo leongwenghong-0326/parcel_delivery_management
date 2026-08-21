@@ -1,20 +1,13 @@
 <?php
+require_once __DIR__ . '/../includes/functions.php';
+require_once __DIR__ . '/../includes/auth.php';
+
 $page_title = "Parcel Management";
 
-// Role & Database Connection Checks
-if (function_exists('require_role')) {
-    require_role('admin');
-}
+require_role('admin');
+$db = get_db_connection();
 
-if (function_exists('get_db_connection')) {
-    $db = get_db_connection();
-} else {
-    $db = new PDO("mysql:host=localhost;dbname=parcel_db;charset=utf8mb4", "root", "Hong2007");
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-}
-
-$ors_api_key = 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImE3YWQxMDdlOTA1YjQwM2JiYjAzNmJjZjg0MTQ5NWNhIiwiaCI6Im11cm11cjY0In0=';
+$ors_api_key = defined('ORS_API_KEY') ? ORS_API_KEY : '';
 $message = '';
 $error = '';
 

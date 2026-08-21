@@ -1,6 +1,8 @@
 <?php
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/../includes/db.php';
+
 $input = json_decode(file_get_contents('php://input'), true);
 
 $rider_id = $input['rider_id'] ?? null;
@@ -14,8 +16,7 @@ if (!$rider_id || !$latitude || !$longitude) {
 }
 
 try {
-    $db = new PDO("mysql:host=localhost;dbname=parcel_db;charset=utf8mb4", "root", "");
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db = get_db_connection();
 
     // 1. Record new GPS ping
     $stmt = $db->prepare("

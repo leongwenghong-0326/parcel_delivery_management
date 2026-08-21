@@ -4,6 +4,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Load helpers + database config (config/db.php)
+require_once __DIR__ . '/functions.php';
+
 /**
  * Check if the user is authenticated (logged in)
  */

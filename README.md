@@ -4,12 +4,14 @@ Admin + rider courier app with live GPS fleet tracking, parcel dispatch, deliver
 ## 快速开始（XAMPP）
 1. 把项目放在 `C:\xampp\htdocs\delivery_management2`
 2. 在 phpMyAdmin 新建数据库 `parcel_db`，导入根目录的 `schema.sql`
-3. 编辑 `config/db.php`（以及 `includes/functions.php` 里的同名连接信息），填入 MySQL 账号
+3. 复制 `config/db.example.php` 为 `config/db.php`，填入 MySQL 账号（以及可选的 ORS API key）
 4. 启动 XAMPP 的 Apache + MySQL
 5. 打开 http://localhost/delivery_management2/login.php
 6. 用下方 Demo 账号登录（或使用 `schema.sql` 种子账号）
 7. Admin：注册骑手、创建包裹、在 Live Radar 看实时位置
 8. Rider：上线值班、接单、更新状态、上传送达照片
+
+> `config/db.php` 和 `uploads/` 已加入 `.gitignore`，不会再推到 GitHub。
 
 ### Demo accounts
 | Role  | Email               | Password  |
@@ -71,9 +73,7 @@ delivery_management2/
 1. Copy this folder to `C:\xampp\htdocs\delivery_management2`
 2. Start **Apache** and **MySQL** in XAMPP
 3. Open phpMyAdmin → create database `parcel_db` → Import `schema.sql`
-4. Edit database credentials in:
-   - `config/db.php`
-   - `includes/functions.php` (same host / db / user / pass)
+4. Copy `config/db.example.php` → `config/db.php` and edit credentials
 5. Typical local values:
    - Host: `localhost`
    - Database: `parcel_db`
@@ -131,8 +131,10 @@ To reset the database: drop `parcel_db` in phpMyAdmin, recreate it, and re-impor
 - Roles are limited to `admin` and `rider`
 - Passwords are stored with `password_hash()` / verified with `password_verify()`
 - Soft deletes use `deleted_at` on users, riders, and parcels
-- Keep `config/db.php` credentials out of public repos
-- Do not commit real production passwords or Telegram / third-party secrets
+- `config/db.php` is gitignored — only commit `config/db.example.php`
+- Delivery proofs and profile photos under `uploads/` are gitignored
+- API keys (e.g. OpenRouteService) belong in `config/db.php`, never in page source
+- Do not commit real production passwords or third-party secrets
 
 ## License
 

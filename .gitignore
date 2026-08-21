@@ -1,0 +1,44 @@
+# =========================
+# Secrets & local config
+# =========================
+config/db.php
+.env
+.env.*
+!.env.example
+
+# =========================
+# User uploads (PII / photos)
+# Keep folder structure via .gitkeep only
+# =========================
+uploads/delivery_proofs/*
+!uploads/delivery_proofs/.gitkeep
+uploads/profile_images/*
+!uploads/profile_images/.gitkeep
+uploads/proof/*
+
+# =========================
+# OS / editor junk
+# =========================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# =========================
+# Logs & temp
+# =========================
+*.log
+logs/
+tmp/
+temp/
+cache/
+
+# =========================
+# Composer / vendor (if added later)
+# =========================
+/vendor/
